@@ -11,34 +11,45 @@
   <meta name="theme-color" content="#101827">
   <style>
     * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; background: #101827; }
-    body { min-height: 100vh; min-height: 100dvh; display: flex; align-items: center; justify-content: center;
-      color: #f4f6fb; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    main { text-align: center; padding: 32px 24px; width: 100%; max-width: 420px; }
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #101827; }
+    #dashboard { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #101827; }
+    #loading { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; align-items: center;
+      justify-content: center; text-align: center; padding: 32px 24px; color: #f4f6fb; background: #101827;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; transition: opacity .5s ease; }
+    #loading.hide { opacity: 0; pointer-events: none; }
     img { width: 128px; height: 128px; border-radius: 24px; margin-bottom: 26px; }
     h1 { font-size: 25px; margin: 0 0 12px; font-weight: 650; letter-spacing: .2px; }
     p { color: #b9c3d4; line-height: 1.5; margin: 0; font-size: 15px; }
     .spinner { margin: 28px auto 0; width: 24px; height: 24px; border: 2px solid rgba(255,255,255,.2);
       border-top-color: #fff; border-radius: 50%; animation: spin .8s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .fallback { margin-top: 24px; font-size: 14px; }
-    .fallback a { color: #fff; }
+    #fallback { margin-top: 24px; display: none; }
+    #fallback a { color: #fff; }
   </style>
 </head>
 <body>
-  <main>
+  <iframe id="dashboard" src="https://script.google.com/macros/s/AKfycbxhyc3iYkm972gWXM6rUB-736vOcJpet_ViC1J32REUYyTCaWGrYrbifxohKb_wu-pmvw/exec" title="SmithXTech Dashboard"></iframe>
+  <div id="loading">
     <img src="https://raw.githubusercontent.com/serenitypinescabin-code/smithXTechDashboard/main/SmithXTech_AppleIcon_180.png" alt="SmithXTech">
     <h1>SmithXTech Dashboard</h1>
     <p>Loading your dashboard…</p>
     <div class="spinner" aria-label="Loading"></div>
-    <p class="fallback"><a href="https://script.google.com/macros/s/AKfycbxhyc3iYkm972gWXM6rUB-736vOcJpet_ViC1J32REUYyTCaWGrYrbifxohKb_wu-pmvw/exec">Tap here if it doesn't load.</a></p>
-  </main>
+    <p id="fallback"><a href="https://script.google.com/macros/s/AKfycbxhyc3iYkm972gWXM6rUB-736vOcJpet_ViC1J32REUYyTCaWGrYrbifxohKb_wu-pmvw/exec" target="_blank" rel="noopener">Open dashboard directly</a></p>
+  </div>
   <script>
-    window.addEventListener('load', function () {
-      setTimeout(function () {
-        window.location.replace("https://script.google.com/macros/s/AKfycbxhyc3iYkm972gWXM6rUB-736vOcJpet_ViC1J32REUYyTCaWGrYrbifxohKb_wu-pmvw/exec");
-      }, 1100);
+    const frame = document.getElementById('dashboard');
+    const loading = document.getElementById('loading');
+    const fallback = document.getElementById('fallback');
+    let revealTimer;
+    frame.addEventListener('load', function () {
+      clearTimeout(revealTimer);
+      revealTimer = setTimeout(function () {
+        loading.classList.add('hide');
+      }, 1400);
     });
+    setTimeout(function () {
+      fallback.style.display = 'block';
+    }, 12000);
   </script>
 </body>
 </html>
